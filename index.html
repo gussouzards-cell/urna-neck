@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Pekka - Urna Eletrônica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Tela de Identificação -->
+    <div id="tela-identificacao" class="tela ativa">
+        <div class="urna-container">
+            <div class="urna-header">
+                <div class="urna-logo">
+                    <div class="logo-container">
+                        <img src="mini-pekka.png" alt="Mini Pekka" class="logo-imagem" onerror="this.style.display='none'">
+                        <h1>MINI PEKKA</h1>
+                    </div>
+                    <p>URNA ELETRÔNICA - COLÉGIO NECK</p>
+                </div>
+            </div>
+            <div class="urna-body">
+                <div class="urna-tela">
+                    <div class="tela-conteudo">
+                        <h2>IDENTIFICAÇÃO DO ELEITOR</h2>
+                        <div class="form-group">
+                            <label>Nome Completo:</label>
+                            <input type="text" id="nome-eleitor" placeholder="Digite seu nome completo" maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de Nascimento:</label>
+                            <input type="date" id="data-nascimento" max="">
+                        </div>
+                        <div class="urna-botoes">
+                            <button id="btn-confirmar-identificacao" class="btn-urna btn-confirmar">CONFIRMAR</button>
+                            <button id="btn-corrigir-identificacao" class="btn-urna btn-corrigir">CORRIGIR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Consulta de Moedas -->
+    <div id="tela-consulta-moedas" class="tela">
+        <div class="urna-container">
+            <div class="urna-header">
+                <div class="urna-logo">
+                    <div class="logo-container">
+                        <img src="mini-pekka.png" alt="Mini Pekka" class="logo-imagem" onerror="this.style.display='none'">
+                        <h1>MINI PEKKA</h1>
+                    </div>
+                    <p>URNA ELETRÔNICA - COLÉGIO NECK</p>
+                </div>
+            </div>
+            <div class="urna-body">
+                <div class="urna-tela">
+                    <div class="tela-conteudo">
+                        <h2>MOEDAS DISPONÍVEIS PARA VOTAÇÃO</h2>
+                        <p class="instrucao-consulta">Consulte abaixo as moedas disponíveis e seus números. Após consultar, clique em "CONTINUAR VOTAÇÃO".</p>
+                        <div class="moedas-lista" id="moedas-lista">
+                            <!-- Moedas serão inseridas aqui via JavaScript -->
+                        </div>
+                        <div class="urna-botoes">
+                            <button id="btn-continuar-votacao" class="btn-urna btn-confirmar">CONTINUAR VOTAÇÃO</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Votação -->
+    <div id="tela-votacao" class="tela">
+        <div class="urna-container">
+            <div class="urna-header">
+                <div class="urna-logo">
+                    <div class="logo-container">
+                        <img src="mini-pekka.png" alt="Mini Pekka" class="logo-imagem" onerror="this.style.display='none'">
+                        <h1>MINI PEKKA</h1>
+                    </div>
+                    <p>URNA ELETRÔNICA - COLÉGIO NECK</p>
+                </div>
+            </div>
+            <div class="urna-body">
+                <div class="urna-tela">
+                    <div class="tela-conteudo">
+                        <h2>VOTAÇÃO EM MOEDA</h2>
+                        <div class="display-voto">
+                            <div class="numero-display">
+                                <span id="numero-digitado">__</span>
+                            </div>
+                            <div class="info-moeda" id="info-moeda">
+                                <p>Digite o número da moeda</p>
+                            </div>
+                        </div>
+                        <div class="instrucoes">
+                            <p>Digite o número da moeda desejada e pressione CONFIRMA</p>
+                            <p>Para votar NULO, digite 00 e pressione CONFIRMA</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="urna-teclado">
+                    <div class="teclado-numerico">
+                        <button class="tecla" data-numero="1">1</button>
+                        <button class="tecla" data-numero="2">2</button>
+                        <button class="tecla" data-numero="3">3</button>
+                        <button class="tecla" data-numero="4">4</button>
+                        <button class="tecla" data-numero="5">5</button>
+                        <button class="tecla" data-numero="6">6</button>
+                        <button class="tecla" data-numero="7">7</button>
+                        <button class="tecla" data-numero="8">8</button>
+                        <button class="tecla" data-numero="9">9</button>
+                        <button class="tecla" data-numero="0">0</button>
+                    </div>
+                    <div class="teclado-acoes">
+                        <button id="btn-branco" class="btn-urna btn-branco">BRANCO</button>
+                        <button id="btn-corrige" class="btn-urna btn-corrigir">CORRIGE</button>
+                        <button id="btn-confirma" class="btn-urna btn-confirmar">CONFIRMA</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Confirmação -->
+    <div id="tela-confirmacao" class="tela">
+        <div class="urna-container">
+            <div class="urna-header">
+                <div class="urna-logo">
+                    <div class="logo-container">
+                        <img src="mini-pekka.png" alt="Mini Pekka" class="logo-imagem" onerror="this.style.display='none'">
+                        <h1>MINI PEKKA</h1>
+                    </div>
+                    <p>URNA ELETRÔNICA - COLÉGIO NECK</p>
+                </div>
+            </div>
+            <div class="urna-body">
+                <div class="urna-tela">
+                    <div class="tela-conteudo">
+                        <h2>CONFIRMAÇÃO DE VOTO</h2>
+                        <div class="confirmacao-dados">
+                            <div class="dado-item">
+                                <span class="dado-label">Eleitor:</span>
+                                <span class="dado-valor" id="confirm-nome"></span>
+                            </div>
+                            <div class="dado-item">
+                                <span class="dado-label">Data de Nascimento:</span>
+                                <span class="dado-valor" id="confirm-data-nascimento"></span>
+                            </div>
+                            <div class="dado-item">
+                                <span class="dado-label">Voto:</span>
+                                <span class="dado-valor" id="confirm-voto"></span>
+                            </div>
+                        </div>
+                        <div class="aviso-confirmacao">
+                            <p>Confirme seu voto ou pressione CORRIGE para alterar</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="urna-teclado">
+                    <div class="teclado-acoes-confirmacao">
+                        <button id="btn-confirmar-voto" class="btn-urna btn-confirmar">CONFIRMAR VOTO</button>
+                        <button id="btn-corrigir-voto" class="btn-urna btn-corrigir">CORRIGE</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Sucesso -->
+    <div id="tela-sucesso" class="tela">
+        <div class="urna-container">
+            <div class="urna-header">
+                <div class="urna-logo">
+                    <div class="logo-container">
+                        <img src="mini-pekka.png" alt="Mini Pekka" class="logo-imagem" onerror="this.style.display='none'">
+                        <h1>MINI PEKKA</h1>
+                    </div>
+                    <p>URNA ELETRÔNICA - COLÉGIO NECK</p>
+                </div>
+            </div>
+            <div class="urna-body">
+                <div class="urna-tela">
+                    <div class="tela-conteudo sucesso-conteudo">
+                        <div class="sucesso-icon">✓</div>
+                        <h2>VOTO REGISTRADO COM SUCESSO!</h2>
+                        <p>Obrigado por participar da votação.</p>
+                        <div class="urna-botoes">
+                            <button id="btn-novo-voto" class="btn-urna btn-confirmar">NOVO VOTO</button>
+                            <button id="btn-auditoria" class="btn-urna btn-branco">AUDITORIA</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Autenticação Auditoria -->
+    <div id="tela-senha-auditoria" class="tela">
+        <div class="urna-container">
+            <div class="urna-header">
+                <div class="urna-logo">
+                    <div class="logo-container">
+                        <img src="mini-pekka.png" alt="Mini Pekka" class="logo-imagem" onerror="this.style.display='none'">
+                        <h1>MINI PEKKA</h1>
+                    </div>
+                    <p>ACESSO À AUDITORIA</p>
+                </div>
+            </div>
+            <div class="urna-body">
+                <div class="urna-tela">
+                    <div class="tela-conteudo">
+                        <h2>AUTENTICAÇÃO</h2>
+                        <div class="form-group">
+                            <label>Digite a senha de acesso:</label>
+                            <input type="password" id="senha-auditoria" placeholder="Digite a senha" autocomplete="off" maxlength="20">
+                            <p id="erro-senha" style="color: #dc3545; font-size: 0.9rem; margin-top: 10px; display: none;">Senha incorreta. Tente novamente.</p>
+                        </div>
+                        <div class="urna-botoes">
+                            <button id="btn-confirmar-senha" class="btn-urna btn-confirmar">CONFIRMAR</button>
+                            <button id="btn-cancelar-senha" class="btn-urna btn-corrigir">CANCELAR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tela de Auditoria -->
+    <div id="tela-auditoria" class="tela">
+        <div class="urna-container">
+            <div class="urna-header">
+                <div class="urna-logo">
+                    <div class="logo-container">
+                        <img src="mini-pekka.png" alt="Mini Pekka" class="logo-imagem" onerror="this.style.display='none'">
+                        <h1>MINI PEKKA</h1>
+                    </div>
+                    <p>AUDITORIA DE VOTOS</p>
+                </div>
+            </div>
+            <div class="urna-body">
+                <div class="urna-tela auditoria-tela">
+                    <div class="tela-conteudo">
+                        <h2>RESULTADOS DA VOTAÇÃO</h2>
+                        <div class="estatisticas-auditoria">
+                            <div class="stat-box">
+                                <span class="stat-label">Total de Votos:</span>
+                                <span class="stat-value" id="total-votos">0</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-label">Votos Nulos/Brancos:</span>
+                                <span class="stat-value" id="votos-nulos">0</span>
+                            </div>
+                        </div>
+                        <div class="resultados-container">
+                            <h3>VOTOS POR MOEDA</h3>
+                            <div id="resultados-moedas" class="resultados-lista">
+                                <!-- Resultados serão inseridos aqui -->
+                            </div>
+                        </div>
+                        <div class="vencedora-box" id="vencedora-box">
+                            <!-- Moeda vencedora será exibida aqui -->
+                        </div>
+                        <div class="urna-botoes">
+                            <button id="btn-voltar-menu" class="btn-urna btn-confirmar">VOLTAR AO MENU</button>
+                            <button id="btn-limpar-votos" class="btn-urna btn-corrigir">LIMPAR VOTOS</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

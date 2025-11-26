@@ -1,0 +1,772 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: #1a1a1a;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.tela {
+    display: none;
+    width: 100%;
+    max-width: 1200px;
+}
+
+.tela.ativa {
+    display: block;
+}
+
+.urna-container {
+    background: #2d2d2d;
+    border: 8px solid #1a1a1a;
+    border-radius: 15px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+}
+
+.urna-header {
+    background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+    padding: 20px;
+    text-align: center;
+    color: white;
+    border-bottom: 4px solid #003366;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 5px;
+}
+
+.logo-imagem {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.urna-logo h1 {
+    font-size: 2.5rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    margin: 0;
+    letter-spacing: 3px;
+}
+
+.urna-logo p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    letter-spacing: 1px;
+}
+
+/* Garantir renderização correta dos emojis de bandeira */
+.urna-tela,
+.info-moeda,
+.confirmacao-dados,
+.resultado-moeda,
+.vencedora-moeda,
+.moeda-consulta-item {
+    font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Android Emoji', 'EmojiSymbols', 'EmojiOne Mozilla', 'Twemoji Mozilla', 'Segoe UI Symbol', 'Arial', sans-serif;
+}
+
+.urna-body {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    background: #2d2d2d;
+}
+
+.urna-tela {
+    flex: 1;
+    background: #e8e8e8;
+    border: 6px solid #1a1a1a;
+    border-radius: 10px;
+    padding: 30px;
+    min-height: 500px;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.tela-conteudo h2 {
+    color: #0066cc;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+    text-align: center;
+    border-bottom: 3px solid #0066cc;
+    padding-bottom: 10px;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    color: #333;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.2rem;
+    border: 3px solid #666;
+    border-radius: 5px;
+    background: white;
+    font-family: 'Courier New', monospace;
+}
+
+.form-group input[type="text"]:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 5px rgba(0, 102, 204, 0.5);
+}
+
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.3rem;
+    border: 3px solid #666;
+    border-radius: 5px;
+    background: white;
+    font-family: 'Courier New', monospace;
+    color: #333;
+    letter-spacing: 3px;
+}
+
+.form-group input[type="password"]:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 5px rgba(0, 102, 204, 0.5);
+}
+
+.form-group input[type="date"] {
+    width: 100%;
+    padding: 18px;
+    font-size: 1.4rem;
+    border: 4px solid #666;
+    border-radius: 8px;
+    background: white;
+    font-family: 'Courier New', monospace;
+    color: #333;
+    cursor: pointer;
+    min-height: 60px;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.form-group input[type="date"]:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 10px rgba(0, 102, 204, 0.6);
+    transform: scale(1.02);
+}
+
+.form-group input[type="date"]:hover {
+    border-color: #0066cc;
+    box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+}
+
+.form-group input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    font-size: 1.8rem;
+    padding: 8px;
+    margin-left: 15px;
+    background-color: #0066cc;
+    border-radius: 4px;
+    color: white;
+}
+
+.form-group input[type="date"]::-webkit-datetime-edit {
+    padding: 0;
+    font-size: 1.4rem;
+}
+
+.form-group input[type="date"]::-webkit-datetime-edit-fields-wrapper {
+    padding: 0;
+}
+
+.form-group input[type="date"]::-webkit-datetime-edit-text {
+    color: #666;
+    padding: 0 5px;
+}
+
+.form-group input[type="date"]::-webkit-datetime-edit-month-field,
+.form-group input[type="date"]::-webkit-datetime-edit-day-field,
+.form-group input[type="date"]::-webkit-datetime-edit-year-field {
+    color: #333;
+    font-weight: bold;
+}
+
+.radio-group {
+    display: flex;
+    gap: 20px;
+    margin-top: 10px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background: white;
+    border: 3px solid #666;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+    flex: 1;
+}
+
+.radio-option:hover {
+    border-color: #0066cc;
+    background: #f0f7ff;
+}
+
+.radio-option input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+
+.radio-option:has(input[type="radio"]:checked) {
+    background: #0066cc;
+    color: white;
+    border-color: #0066cc;
+}
+
+/* Tela de Consulta de Moedas */
+.instrucao-consulta {
+    background: #d1ecf1;
+    border: 2px solid #0066cc;
+    border-radius: 5px;
+    padding: 15px;
+    text-align: center;
+    margin-bottom: 25px;
+    color: #004085;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.moedas-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 15px;
+    max-height: 450px;
+    overflow-y: auto;
+    padding: 15px;
+    margin-bottom: 25px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+}
+
+.moedas-lista::-webkit-scrollbar {
+    width: 12px;
+}
+
+.moedas-lista::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.moedas-lista::-webkit-scrollbar-thumb {
+    background: #0066cc;
+    border-radius: 10px;
+}
+
+.moedas-lista::-webkit-scrollbar-thumb:hover {
+    background: #004499;
+}
+
+.moeda-consulta-item {
+    background: white;
+    border: 3px solid #666;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: all 0.3s;
+    border-left: 6px solid #0066cc;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.moeda-consulta-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    border-color: #0066cc;
+}
+
+.moeda-bandeira-consulta {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    line-height: 1;
+    font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', 'Android Emoji', 'EmojiSymbols', 'EmojiOne Mozilla', 'Twemoji Mozilla', 'Segoe UI Symbol', sans-serif;
+    display: inline-block;
+}
+
+.moeda-numero-consulta {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #0066cc;
+    font-family: 'Courier New', monospace;
+    margin-bottom: 10px;
+}
+
+.moeda-simbolo-consulta {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #333;
+}
+
+.moeda-info-consulta {
+    font-size: 1rem;
+    color: #666;
+    margin-top: 8px;
+}
+
+.moeda-sigla-consulta {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #0066cc;
+    margin: 5px 0;
+}
+
+.moeda-nome-consulta {
+    font-size: 1.1rem;
+    color: #333;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.urna-botoes {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    justify-content: center;
+}
+
+.btn-urna {
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border: 4px solid #1a1a1a;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    min-width: 180px;
+}
+
+.btn-confirmar {
+    background: #28a745;
+    color: white;
+}
+
+.btn-confirmar:hover {
+    background: #218838;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+}
+
+.btn-confirmar:active {
+    transform: scale(0.98);
+}
+
+.btn-corrigir {
+    background: #ffc107;
+    color: #1a1a1a;
+}
+
+.btn-corrigir:hover {
+    background: #e0a800;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.4);
+}
+
+.btn-corrigir:active {
+    transform: scale(0.98);
+}
+
+.btn-branco {
+    background: white;
+    color: #1a1a1a;
+}
+
+.btn-branco:hover {
+    background: #f0f0f0;
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.4);
+}
+
+.btn-branco:active {
+    transform: scale(0.98);
+}
+
+/* Tela de Votação */
+.display-voto {
+    background: white;
+    border: 4px solid #1a1a1a;
+    border-radius: 10px;
+    padding: 40px;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.numero-display {
+    font-size: 6rem;
+    font-weight: bold;
+    color: #0066cc;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 20px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.info-moeda {
+    min-height: 80px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+.info-moeda p {
+    font-size: 1.3rem;
+    color: #333;
+    font-weight: bold;
+}
+
+.instrucoes {
+    background: #fff3cd;
+    border: 2px solid #ffc107;
+    border-radius: 5px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.instrucoes p {
+    color: #856404;
+    font-size: 1rem;
+    margin: 5px 0;
+}
+
+/* Teclado Numérico */
+.urna-teclado {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.teclado-numerico {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: #1a1a1a;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.tecla {
+    background: #4a4a4a;
+    color: white;
+    border: 3px solid #1a1a1a;
+    border-radius: 8px;
+    padding: 25px;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.1s;
+    font-family: 'Courier New', monospace;
+}
+
+.tecla:hover {
+    background: #5a5a5a;
+    transform: scale(1.05);
+}
+
+.tecla:active {
+    background: #3a3a3a;
+    transform: scale(0.95);
+}
+
+.teclado-acoes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.teclado-acoes .btn-urna {
+    width: 100%;
+    padding: 20px;
+    font-size: 1.1rem;
+}
+
+.teclado-acoes-confirmacao {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.teclado-acoes-confirmacao .btn-urna {
+    width: 100%;
+    padding: 20px;
+}
+
+/* Tela de Confirmação */
+.confirmacao-dados {
+    background: white;
+    border: 3px solid #0066cc;
+    border-radius: 10px;
+    padding: 30px;
+    margin: 30px 0;
+}
+
+.dado-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    border-bottom: 2px solid #e0e0e0;
+    font-size: 1.2rem;
+}
+
+.dado-item:last-child {
+    border-bottom: none;
+}
+
+.dado-label {
+    font-weight: bold;
+    color: #666;
+}
+
+.dado-valor {
+    color: #0066cc;
+    font-weight: bold;
+}
+
+.aviso-confirmacao {
+    background: #d1ecf1;
+    border: 2px solid #0066cc;
+    border-radius: 5px;
+    padding: 15px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+.aviso-confirmacao p {
+    color: #004085;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Tela de Sucesso */
+.sucesso-conteudo {
+    text-align: center;
+}
+
+.sucesso-icon {
+    width: 120px;
+    height: 120px;
+    background: #28a745;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    margin: 0 auto 30px;
+    border: 6px solid #1a1a1a;
+    animation: scaleIn 0.5s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+    to {
+        transform: scale(1);
+    }
+}
+
+.sucesso-conteudo h2 {
+    color: #28a745;
+    margin-bottom: 15px;
+}
+
+.sucesso-conteudo p {
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+/* Tela de Auditoria */
+.auditoria-tela {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.estatisticas-auditoria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.stat-box {
+    background: white;
+    border: 3px solid #0066cc;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.stat-value {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #0066cc;
+    font-family: 'Courier New', monospace;
+}
+
+.resultados-container {
+    margin: 30px 0;
+}
+
+.resultados-container h3 {
+    color: #0066cc;
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 2px solid #0066cc;
+    padding-bottom: 10px;
+}
+
+.resultados-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.resultado-item {
+    background: white;
+    border: 2px solid #666;
+    border-left: 6px solid #0066cc;
+    border-radius: 5px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.resultado-moeda {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #333;
+}
+
+.resultado-votos {
+    font-size: 1.5rem;
+    color: #0066cc;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+}
+
+.vencedora-box {
+    background: linear-gradient(135deg, #0066cc 0%, #004499 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    margin: 30px 0;
+    border: 4px solid #1a1a1a;
+    display: none;
+}
+
+.vencedora-box h3 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    border: none;
+}
+
+.vencedora-moeda {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.vencedora-votos {
+    font-size: 1.5rem;
+    opacity: 0.9;
+}
+
+/* Responsividade */
+@media (max-width: 1024px) {
+    .urna-body {
+        flex-direction: column;
+    }
+
+    .urna-teclado {
+        width: 100%;
+    }
+
+    .teclado-numerico {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .logo-imagem {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .urna-logo h1 {
+        font-size: 1.8rem;
+    }
+    
+    .logo-container {
+        gap: 10px;
+    }
+
+    .numero-display {
+        font-size: 4rem;
+        letter-spacing: 10px;
+    }
+
+    .radio-group {
+        flex-direction: column;
+    }
+
+    .urna-botoes {
+        flex-direction: column;
+    }
+
+    .btn-urna {
+        width: 100%;
+    }
+}
